@@ -20,8 +20,7 @@ Ettrepå flytt CLIENT01 til i OU for datamaskiner
 CLIENT 01
 - Marie Hansen - move - Bedrift - Datamaskiner
 
-<img width="312" height="280" alt="image" src="https://github.com/user-attachments/assets/07d15b83-5603-
-4b66-b2fc-19d8d3b180fd" />
+<img width="312" height="280" alt="image" src="https://github.com/user-attachments/assets/07d15b83-5603-4b66-b2fc-19d8d3b180fd" />
 
   Steg -2 
  Opprett fire  testbrukere
