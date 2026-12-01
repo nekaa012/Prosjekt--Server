@@ -27,7 +27,9 @@ CLIENT 01
 jeg opprettet brukere i Administrasjon og Support 
 Bedrift - Brukere- Administrasjon-new - user - Name - Password 
 Bedrift - Brukere- Support -new - user - Name - Password 
+<img width="323" height="281" alt="image" src="https://github.com/user-attachments/assets/3105f7e2-9ae9-4858-a433-d4927124a08d" />
 
+<img width="343" height="280" alt="image" src="https://github.com/user-attachments/assets/3937d209-ea46-45c2-bd12-bcb11908f3fa" />
 
 Steg 3 – globale grupper
 Opprette grupper  GG-Administrasjon , GG-Support
