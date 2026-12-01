@@ -29,6 +29,17 @@ Bedrift - Brukere- Administrasjon-new - user - Name - Password
 Bedrift - Brukere- Support -new - user - Name - Password 
 
 
+Steg 3 – globale grupper
+Opprette grupper  GG-Administrasjon , GG-Support
+Bedrift - Gupper -new - Group 
+<img width="311" height="280" alt="image" src="https://github.com/user-attachments/assets/f9d1b6f8-c176-4199-8973-8f5ff5488e65" />
+
+
+og sjekket med powershell det er på riktig OU
+Brukte denne kommand - Get-ADGroupMember GG-Support
+og jeg fikk svar med alle member navn .
+
+<img width="337" height="278" alt="image" src="https://github.com/user-attachments/assets/c21c23f7-bd79-4f9b-b773-cafd61d2bf9e" />
 
 
 
