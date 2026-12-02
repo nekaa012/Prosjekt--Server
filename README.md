@@ -44,6 +44,44 @@ og jeg fikk svar med alle member navn .
 <img width="337" height="278" alt="image" src="https://github.com/user-attachments/assets/c21c23f7-bd79-4f9b-b773-cafd61d2bf9e" />
 
 
+Oppgave -3 
+STEG 1-  Domenelokale  ressursgrupper 
+Jeg opprette domenlokale ressursgrupper 
+-DL-Felles-Administrasjon-RW
+-DL-Felles-Support-RW
+Jeg lagde  med denne steg
+Kubendata.local- Bedrift -Grupper -new-group - domain local group -ok
+
+
+Etterpå jeg lagde den GG inn i Domenlokal gruppe. 
+jeg går denne stegene 
+DL-Felles-Administrasjon-RW- memberes - add -GG-Administrasjon- apply 
+
+
+STEG 2 - Opprett og del en ressurs.
+Lagte en delt mappe i 
+This PC- Windows -c - create Felles mappe  
+Inn i Felles lagse to maapper -Administrasjon og Support
+Etterpå dele den mappe til Domenlokal gruppe med Administrasjon og Support.
+Administrasjon mapper - Properties- sharing -Advanced sharing- share this folder- share name - Aministrasjon og Support- permissions- add -DL-felles -Administrasjon -RW og etterpå med Support- ok 
+
+
+Steg 3 – test både tillatelse og avslag
+
+Fra CLIENT01 tester jeg :
+
+en bruker som skal få tilgang
+en bruker som ikke skal få tilgang
+
+
+
+
+
+
+
+
+
+
 
   
   
