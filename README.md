@@ -83,6 +83,68 @@ I Domenet Kubendata.local , Adam er medlem av GG-Administrasjon. Denne globale g
 
 OPPGAVE-4 : Group Policy og sentral administrasjon
 Steg 1 – lag en tydelig GPO
+Jeg opprettet GPO-Support-innstillinger på SERVER01 og koblet den til Support OU i kubendata.local. 
+Group Policy and Management -kubendata.local-Brukere- Support-lagde en GPO-Support-Instilling.
+
+
+Jeg valgte en brukeinnstilling som kan kontrolleres på CLIENT01  . I GPO-Support-Instillinger : user configuration- policies-Administrative Templates- control panel -personalization
+og velgte den to -Prevent changing theme 
+Prevent changing color and appearance.
+
+
+Steg 2 – verifiser fra klienten
+
+Loginn på CLIENT01 med en bruker som tilhører Support -gruppen.
+Jeg brukte gpupdate/force for å oppdatere gruppepolicy 
+gpresult/r for å kontrollere at GPO-en ble brukt.
+Jeg kontrollerte at GPO-Support-Instillinger van under Applied group Policy Objects.
+
+Steg 3 – se på kontosikkerhet
+Jeg undersøkte passordpolicy og kontolåspolicy i Default Domain Policy på SERVER01. Jeg så på krav til passordlengde,passordkomleksitet og kontolåsing . Jeg kontrollerte også medlemskap i Domain Admin med powershell .Dette viser 
+hvordan domenet beskytter brukerkontoer og følger prinsippet om minste privilegum.
+
+Først jeg Kjører powershell på server01 - 
+Get-ADGroupMember "Domain Admins"
+og jeg fikk Domain Admin name  og account name 
+
+Etterpå jeh kjørte denne kommand -
+Get-ADPrincipalGroupMembership "Adam" | Select-Object Name 
+og det står not cannot  find an object with identity 'Adam'
+
+Etterpå jeg sjekket member liste med kommand -
+Get-ADUser -Filter * | Select-Object Name,SamAccountName
+og jeg fant alle brukere med bruker navn 
+
+Etterpå jeg kjørte denne kommand 
+Get-ADPrincipalGroupMembership "adam.khan" | Select-Object Name 
+og jeg fått svar .
+
+Sjekkpunkt 5 – logging, sikkerhet og systematisk feilsøking
+STEG-1 Event viewer
+Jeg logget in på CLIENT01 -
+i windows logs- eventvwr.msc.
+
+Windows-logger - sikkerhet - 4624 logon 
+og få konto navn 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
