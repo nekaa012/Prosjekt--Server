@@ -75,6 +75,15 @@ en bruker som ikke skal få tilgang
 
 
 
+STEG -4 : Les rettighetskjeden 
+I Domenet Kubendata.local , Adam er medlem av GG-Administrasjon. Denne globale gruppen er medlem av DL-Felles -Administrasjon-RW . Den domenlokale gruppen har modify rettigheter til den delte mappen  Administrasjon på Server01. 
+ Sofia er medlem av GG-Support, som er medlem av DL-Felles-Support-RW . Derfor har Sofia tilgang til Support-mappen ,men ikke får tilgang til Administrasjon-mappen.
+
+ Dette viser hvordan AGDLP- prinsippet fungerer: Account - Global group - Domain Local Group - Permission.
+
+OPPGAVE-4 : Group Policy og sentral administrasjon
+Steg 1 – lag en tydelig GPO
+
 
 
 
