@@ -51,11 +51,13 @@ Jeg opprette domenlokale ressursgrupper
 -DL-Felles-Support-RW
 Jeg lagde  med denne steg
 Kubendata.local- Bedrift -Grupper -new-group - domain local group -ok
+<img width="368" height="282" alt="image" src="https://github.com/user-attachments/assets/52863f3a-297e-4ff5-a400-6e142fa724bf" />
 
 
 Etterpå jeg lagde den GG inn i Domenlokal gruppe. 
 jeg går denne stegene 
 DL-Felles-Administrasjon-RW- memberes - add -GG-Administrasjon- apply 
+<img width="245" height="275" alt="image" src="https://github.com/user-attachments/assets/728916ec-85f7-4ade-97b6-fe7a3034d0c3" />
 
 
 STEG 2 - Opprett og del en ressurs.
@@ -64,6 +66,7 @@ This PC- Windows -c - create Felles mappe
 Inn i Felles lagse to maapper -Administrasjon og Support
 Etterpå dele den mappe til Domenlokal gruppe med Administrasjon og Support.
 Administrasjon mapper - Properties- sharing -Advanced sharing- share this folder- share name - Aministrasjon og Support- permissions- add -DL-felles -Administrasjon -RW og etterpå med Support- ok 
+<img width="397" height="283" alt="image" src="https://github.com/user-attachments/assets/df9c2f22-dd81-4d5b-996a-2e6245d9a0df" />
 
 
 Steg 3 – test både tillatelse og avslag
@@ -85,6 +88,7 @@ OPPGAVE-4 : Group Policy og sentral administrasjon
 Steg 1 – lag en tydelig GPO
 Jeg opprettet GPO-Support-innstillinger på SERVER01 og koblet den til Support OU i kubendata.local. 
 Group Policy and Management -kubendata.local-Brukere- Support-lagde en GPO-Support-Instilling.
+<img width="451" height="283" alt="image" src="https://github.com/user-attachments/assets/64da19b2-6d50-4277-929e-b7d6b5cd4a4c" />
 
 
 Jeg valgte en brukeinnstilling som kan kontrolleres på CLIENT01  . I GPO-Support-Instillinger : user configuration- policies-Administrative Templates- control panel -personalization
@@ -106,6 +110,7 @@ hvordan domenet beskytter brukerkontoer og følger prinsippet om minste privileg
 Først jeg Kjører powershell på server01 - 
 Get-ADGroupMember "Domain Admins"
 og jeg fikk Domain Admin name  og account name 
+<img width="646" height="290" alt="image" src="https://github.com/user-attachments/assets/0c29e0d8-4c0a-4f0d-9a2e-889e69f968f3" />
 
 Etterpå jeh kjørte denne kommand -
 Get-ADPrincipalGroupMembership "Adam" | Select-Object Name 
@@ -114,20 +119,24 @@ og det står not cannot  find an object with identity 'Adam'
 Etterpå jeg sjekket member liste med kommand -
 Get-ADUser -Filter * | Select-Object Name,SamAccountName
 og jeg fant alle brukere med bruker navn 
+<img width="524" height="285" alt="image" src="https://github.com/user-attachments/assets/899bdbf6-0862-4f2a-b3c1-5cb7eec92a1d" />
 
 Etterpå jeg kjørte denne kommand 
 Get-ADPrincipalGroupMembership "adam.khan" | Select-Object Name 
 og jeg fått svar .
+<img width="938" height="202" alt="image" src="https://github.com/user-attachments/assets/f570c6ef-0f3e-4884-a5df-586d9b977a4d" />
 
 Sjekkpunkt 5 – logging, sikkerhet og systematisk feilsøking
 STEG-1 Event viewer
 Jeg logget in på CLIENT01 -
-i windows logs- eventvwr.msc.
+Åpnet Event viewer og gikk til windows
+( windows logs- eventvwr.msc.)
+Windows-logger - sikkerhet 
+Jeg fant en innloggingshendelse med Event ID 4624 .Dette betyr at innloggingen var vellykket. Jeg undersøkte brukernavn ,tidspunkt og Logon Type. Sikkerhetsloggen gir sporbarhet og hjelper oss med å kontrollere hvem som logger inn på maskinen.
 
-Windows-logger - sikkerhet - 4624 logon 
-og få konto navn 
+<img width="390" height="282" alt="image" src="https://github.com/user-attachments/assets/16a6bb2f-ebe2-42dc-9ee7-0e1f7b0a80bd" />
 
-
+Steg 2 – enkel sikkerhetskontroll
 
 
 
