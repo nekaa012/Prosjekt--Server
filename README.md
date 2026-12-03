@@ -137,7 +137,57 @@ Jeg fant en innloggingshendelse med Event ID 4624 .Dette betyr at innloggingen v
 <img width="390" height="282" alt="image" src="https://github.com/user-attachments/assets/16a6bb2f-ebe2-42dc-9ee7-0e1f7b0a80bd" />
 
 Steg 2 – enkel sikkerhetskontroll
+medlemskap i privilegerte grupper 
+jeg sjekket i  ADUC 
+kubendata.local- users - Domain Admins -members 
+jeg can se bruker har Administrator privilege 
 
+navn - Administrator       kubendata.local/users 
+
+unødvendige eller gamle testkontoer
+Har er brukere i  SEREVER01  - jeg gikk med denne steg 
+kubendata.local - users 
+admin ,Guest det er gamle kontoer og Administator kontor er bruker jeg .
+
+passord-/kontolåsepolicy
+Jeg sjekket passord og kontoiåsepolicy i Group Policy Management -
+Default Domain Policy -Edit -computer configuration -Policies - Window settings -Security settings - Account Policies - Password Policy - Account Lokout Policy 
+ jeg  funnet  har passord og kontoiåsepolicy. 
+
+Windows Firewall-profil
+På CLIENT01 med kontrollpanel jeg sjekket windows Defender Firewall er aktivert, og dette bidrar til å beskytte datamaskinen mot uønsket nettverkstrafikkk.
+
+vanlige brukere ikke er lokale administratorer på CLIENT01
+Jeg kontrollerte gruppen Administratorer på CLIENT01 . Jeg undersøkte om vanlige brukere har lokale administratorrettigheter. Vanlige brukere skal ikke ha slike rettigheter fordi det kan gi unødvendig tilgang til systemet. 
+jeg gikk med denne stegen 
+CLIENT01- Datamskinbehandling -Lokale brukere og  grupper - Grupper - Administrator - Medlemmer fanen     her jeg kan si Administarorer og kontoer.
+
+Steg 3 – kontrollert feil
+Feilsøk en kontrollert feil.
+Jeg valgte å teste feil DNS på CLIENT01 .
+CLIENT01 - hadde feil DNS- innstilling.
+Jeg brukte nslookup kubendata.local for å kontrollere om klienten fant domenet. 
+Jeg oppdaget at DNS ikke fungerte som forventet.
+
+
+
+Derreter satte jeg DNS tilbake til SEREVER01 og testet på nytt , og jeg fant alle domene.  Etter rettingen fungerte DNS oppslaget .
+derfor riktig DNS er viktig for kommunikasjon mellom klienten og domenekontrolleren. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
 
 
 
