@@ -143,6 +143,7 @@ kubendata.local- users - Domain Admins -members
 jeg can se bruker har Administrator privilege 
 
 navn - Administrator       kubendata.local/users 
+<img width="324" height="281" alt="image" src="https://github.com/user-attachments/assets/b55397f7-6fc7-4638-a047-ba36a0c4d566" />
 
 unødvendige eller gamle testkontoer
 Har er brukere i  SEREVER01  - jeg gikk med denne steg 
@@ -156,11 +157,13 @@ Default Domain Policy -Edit -computer configuration -Policies - Window settings 
 
 Windows Firewall-profil
 På CLIENT01 med kontrollpanel jeg sjekket windows Defender Firewall er aktivert, og dette bidrar til å beskytte datamaskinen mot uønsket nettverkstrafikkk.
+<img width="431" height="280" alt="image" src="https://github.com/user-attachments/assets/d2ad2349-1437-4a04-8060-8323a02dfa8d" />
 
 vanlige brukere ikke er lokale administratorer på CLIENT01
 Jeg kontrollerte gruppen Administratorer på CLIENT01 . Jeg undersøkte om vanlige brukere har lokale administratorrettigheter. Vanlige brukere skal ikke ha slike rettigheter fordi det kan gi unødvendig tilgang til systemet. 
 jeg gikk med denne stegen 
 CLIENT01- Datamskinbehandling -Lokale brukere og  grupper - Grupper - Administrator - Medlemmer fanen     her jeg kan si Administarorer og kontoer.
+<img width="475" height="284" alt="image" src="https://github.com/user-attachments/assets/05b013ac-2347-40f1-8dde-47e2e1be868c" />
 
 Steg 3 – kontrollert feil
 Feilsøk en kontrollert feil.
@@ -168,11 +171,112 @@ Jeg valgte å teste feil DNS på CLIENT01 .
 CLIENT01 - hadde feil DNS- innstilling.
 Jeg brukte nslookup kubendata.local for å kontrollere om klienten fant domenet. 
 Jeg oppdaget at DNS ikke fungerte som forventet.
+<img width="355" height="282" alt="image" src="https://github.com/user-attachments/assets/d8938ab2-3452-4529-a3de-4549ed2d5f09" />
 
-
-
-Derreter satte jeg DNS tilbake til SEREVER01 og testet på nytt , og jeg fant alle domene.  Etter rettingen fungerte DNS oppslaget .
+Derreter satte jeg DNS tilbake til SEREVER01 og testet på nytt , og jeg fant alle domene. 
+Etter rettingen fungerte DNS oppslaget .
 derfor riktig DNS er viktig for kommunikasjon mellom klienten og domenekontrolleren. 
+<img width="618" height="282" alt="image" src="https://github.com/user-attachments/assets/9ccbaa75-5d71-4289-bdc8-5cf7401b2ffb" />
+
+Sjekkpunkt 6 – kontrollert restart og helsesjekk
+Steg 1 – dokumenter status før restart
+1 -DNS : Kontroll
+Jeg kjørte nslookup kubendata.local  kommand med powershell.
+Jeg fikk Domene navn 
+
+ Derreter kjørte  ipconfig /all og jeg kan se nå Lab switch , IPv-4 ,host name .
+
+<img width="322" height="275" alt="image" src="https://github.com/user-attachments/assets/db3decbe-5f5e-41cc-91e2-429caccd35fd" />
+
+2- Domenepålogging
+kontroller at domenebrukerne finnes
+jeg brukt denne kommand - Get-ADUuser -Filter * | Select Object Name , SamAccountName
+og jeg kan se alle domenebrukere .
+
+<img width="604" height="279" alt="image" src="https://github.com/user-attachments/assets/122dc0d3-0cf2-4394-9b4a-f40a54d34071" />
+
+3 -Filressurs
+kontroller delte mappe
+Jeg brukte denne kommand  : Get-SmbShare
+jeg få File navn , path 
+<img width="500" height="161" alt="image" src="https://github.com/user-attachments/assets/2a328a78-5c24-4563-9a87-a0138784f74c" />
+
+4 - GPO- kontroll
+jeg brukt  Get-GPO -All  kommand  til å kontrollere at GPO ,det vises Domain navn , owner ,ID ,Creation tid.
+
+<img width="236" height="274" alt="image" src="https://github.com/user-attachments/assets/eb805d06-6962-4240-ab2b-e7312208b682" />
+
+Jeg kontrollerte DNS , domenepålogging, fileressurs og GPO før jeg startet serveren på nytt, og alle kontrollene fungerte før omstart av serveren.
+
+STEG-2  Restart SERVER01 
+Jeg restaetet serevren og logg inn på nytt med Administrator.
+vi skal først undersøke om alt fungerer etter omstart.
+
+STEG-3   Helsesjekk etter restart
+kontroller serveren IP- adresse  med powershell med kommand 
+ipconfig 
+og jeg få IPv4 address , subnet mask and gateway address 
+
+Etterpå kjørte 
+Get-services DNS
+Get-Services NTDS 
+få resultat : Running 
+
+<img width="277" height="284" alt="image" src="https://github.com/user-attachments/assets/fd261a1c-5bf8-4450-b1f5-d9af37a7aa15" />
+
+Jeg også kontrollere  domenekontrolleren med ;
+dcdiag
+det ser ut passed test 
+
+<img width="347" height="281" alt="image" src="https://github.com/user-attachments/assets/87088118-e30a-4f67-b003-c59d4a8a897b" />
+
+DNS-oppslag fra CLIENT01 
+kontroller at DNS -oppslaget finner domenet og peker til riktig server 
+på CLIENT01 kjørte jeg denne kommand:
+nslookup kubendata.local
+
+kontroller domenepålogging 
+kjørte kommand :  whoami
+resultat viser domenet og brukernavnet 
+
+kontroller fileressurs
+på SERVEREN kjørte kommand :
+Get-SmbShare
+kontroller at den delte mappen forsatt finnes 
+
+<img width="505" height="278" alt="image" src="https://github.com/user-attachments/assets/be3f5fa3-503d-43e3-aed4-2fe9120c5b20" />
+
+PÅ CLIENT 01<  tester tilgangen til den delte mappen med :
+Test-Path "\\SERVER01\Support"
+men fikk ikke resultatet ,den ser False 
+
+<img width="346" height="146" alt="image" src="https://github.com/user-attachments/assets/84a76fb7-b3db-4a71-aa67-356e62686e25" />
+
+kontroller GPO-resultat 
+på CLIENT01 : gpupdate force 
+<img width="314" height="122" alt="image" src="https://github.com/user-attachments/assets/84a7ea29-50ef-41d7-9a24-f66533ff3a30" />
+
+ gpresult /r
+<img width="237" height="284" alt="image" src="https://github.com/user-attachments/assets/5b7f0c08-88e0-409c-b7b8-bd785b33c201" />
+
+kontroller at riktig GPO vises under Applied Group Policy Objects
+
+Alt er fungerer etter restart bare fileressursen viser feil . Betyr CLIENT01 ikke finner fileressursen på den angitte nettverksbaanen .
+
+Jeg feilsøker med noen kommander 
+PÅ SERVER01 jeg kjørte kommand og sjekket connection mellom to jeg ping fra CLIENT01 til SERVER01 .
+det fungerer men fileressures er enå feil
+<img width="245" height="284" alt="image" src="https://github.com/user-attachments/assets/ed8de28e-6d6b-4b14-b3cc-2b7a337cfbe4" />
+
+Etterpå jeg brukte noen kommander til å sjekke riktig Maskinnvan ,mappe navn, nettverkstilgangen og prøvde igen men ser feil.
+
+<img width="340" height="278" alt="image" src="https://github.com/user-attachments/assets/e299f6c6-257f-47f7-984f-eb5c808567f0" />
+
+
+
+
+
+
 
 
 
