@@ -49,6 +49,7 @@ dcdiag
 Alt er fungerer og jeg fikk resulatet .
 
 <img width="356" height="278" alt="image" src="https://github.com/user-attachments/assets/746e8b04-a079-4734-a64a-0e2e3bcc4d2b" />
+
 <img width="302" height="262" alt="image" src="https://github.com/user-attachments/assets/7d20e5ce-f1de-48c5-a82c-6e116f73e5cb" />
 
 STEG 4- undersøk domenet med Powershell 
@@ -79,6 +80,7 @@ nslookup kubendata.local
 <img width="353" height="275" alt="image" src="https://github.com/user-attachments/assets/c21c9c42-dba3-4461-b702-e6333f20eaa1" />
 
 nslookup WIN-52F8SAT5AKP
+
 <img width="230" height="117" alt="image" src="https://github.com/user-attachments/assets/dbbe355d-fe79-475e-ab09-fbe59e6ccd9f" />
 
  testene fungerer og jeg fikk svar .
@@ -107,8 +109,7 @@ CLIENT01 finnes i Active Directory
 <img width="389" height="281" alt="image" src="https://github.com/user-attachments/assets/76a1b158-54fe-4137-b1a7-3543f07f941a" />
 
 
-
-Bygg katalogen 
+ Sjekkpunkt 2     Bygg katalogen 
 Steg 1- OU- struktur 
 Opprettet en OU strktur -
 Bedrift - 
@@ -139,6 +140,7 @@ Bedrift - Brukere- Support -new - user - Name - Password
 Steg 3 – globale grupper
 Opprette grupper  GG-Administrasjon , GG-Support
 Bedrift - Gupper -new - Group 
+
 <img width="311" height="280" alt="image" src="https://github.com/user-attachments/assets/f9d1b6f8-c176-4199-8973-8f5ff5488e65" />
 
 
@@ -149,19 +151,21 @@ og jeg fikk svar med alle member navn .
 <img width="337" height="278" alt="image" src="https://github.com/user-attachments/assets/c21c23f7-bd79-4f9b-b773-cafd61d2bf9e" />
 
 
-Oppgave -3 
+Sjekkpunkt-3 
 STEG 1-  Domenelokale  ressursgrupper 
 Jeg opprette domenlokale ressursgrupper 
 -DL-Felles-Administrasjon-RW
 -DL-Felles-Support-RW
 Jeg lagde  med denne steg
 Kubendata.local- Bedrift -Grupper -new-group - domain local group -ok
+
 <img width="368" height="282" alt="image" src="https://github.com/user-attachments/assets/52863f3a-297e-4ff5-a400-6e142fa724bf" />
 
 
 Etterpå jeg lagde den GG inn i Domenlokal gruppe. 
 jeg går denne stegene 
 DL-Felles-Administrasjon-RW- memberes - add -GG-Administrasjon- apply 
+
 <img width="245" height="275" alt="image" src="https://github.com/user-attachments/assets/728916ec-85f7-4ade-97b6-fe7a3034d0c3" />
 
 
@@ -171,6 +175,7 @@ This PC- Windows -c - create Felles mappe
 Inn i Felles lagse to maapper -Administrasjon og Support
 Etterpå dele den mappe til Domenlokal gruppe med Administrasjon og Support.
 Administrasjon mapper - Properties- sharing -Advanced sharing- share this folder- share name - Aministrasjon og Support- permissions- add -DL-felles -Administrasjon -RW og etterpå med Support- ok 
+
 <img width="397" height="283" alt="image" src="https://github.com/user-attachments/assets/df9c2f22-dd81-4d5b-996a-2e6245d9a0df" />
 
 
@@ -198,10 +203,11 @@ I Domenet Kubendata.local , Adam er medlem av GG-Administrasjon. Denne globale g
 
  Dette viser hvordan AGDLP- prinsippet fungerer: Account - Global group - Domain Local Group - Permission.
 
-OPPGAVE-4 : Group Policy og sentral administrasjon
+Sjekkpunkt -4 : Group Policy og sentral administrasjon
 Steg 1 – lag en tydelig GPO
 Jeg opprettet GPO-Support-innstillinger på SERVER01 og koblet den til Support OU i kubendata.local. 
 Group Policy and Management -kubendata.local-Brukere- Support-lagde en GPO-Support-Instilling.
+
 <img width="451" height="283" alt="image" src="https://github.com/user-attachments/assets/64da19b2-6d50-4277-929e-b7d6b5cd4a4c" />
 
 
@@ -228,6 +234,7 @@ hvordan domenet beskytter brukerkontoer og følger prinsippet om minste privileg
 Først jeg Kjører powershell på server01 - 
 Get-ADGroupMember "Domain Admins"
 og jeg fikk Domain Admin name  og account name 
+
 <img width="646" height="290" alt="image" src="https://github.com/user-attachments/assets/0c29e0d8-4c0a-4f0d-9a2e-889e69f968f3" />
 
 Etterpå jeh kjørte denne kommand -
@@ -237,6 +244,7 @@ og det står not cannot  find an object with identity 'Adam'
 Etterpå jeg sjekket member liste med kommand -
 Get-ADUser -Filter * | Select-Object Name,SamAccountName
 og jeg fant alle brukere med bruker navn 
+
 <img width="524" height="285" alt="image" src="https://github.com/user-attachments/assets/899bdbf6-0862-4f2a-b3c1-5cb7eec92a1d" />
 
 Etterpå jeg kjørte denne kommand 
@@ -275,12 +283,14 @@ Default Domain Policy -Edit -computer configuration -Policies - Window settings 
 
 Windows Firewall-profil
 På CLIENT01 med kontrollpanel jeg sjekket windows Defender Firewall er aktivert, og dette bidrar til å beskytte datamaskinen mot uønsket nettverkstrafikkk.
+
 <img width="431" height="280" alt="image" src="https://github.com/user-attachments/assets/d2ad2349-1437-4a04-8060-8323a02dfa8d" />
 
 vanlige brukere ikke er lokale administratorer på CLIENT01
 Jeg kontrollerte gruppen Administratorer på CLIENT01 . Jeg undersøkte om vanlige brukere har lokale administratorrettigheter. Vanlige brukere skal ikke ha slike rettigheter fordi det kan gi unødvendig tilgang til systemet. 
 jeg gikk med denne stegen 
 CLIENT01- Datamskinbehandling -Lokale brukere og  grupper - Grupper - Administrator - Medlemmer fanen     her jeg kan si Administarorer og kontoer.
+
 <img width="475" height="284" alt="image" src="https://github.com/user-attachments/assets/05b013ac-2347-40f1-8dde-47e2e1be868c" />
 
 Steg 3 – kontrollert feil
@@ -289,14 +299,18 @@ Jeg valgte å teste feil DNS på CLIENT01 .
 CLIENT01 - hadde feil DNS- innstilling.
 Jeg brukte nslookup kubendata.local for å kontrollere om klienten fant domenet. 
 Jeg oppdaget at DNS ikke fungerte som forventet.
+
 <img width="355" height="282" alt="image" src="https://github.com/user-attachments/assets/d8938ab2-3452-4529-a3de-4549ed2d5f09" />
 
 Derreter satte jeg DNS tilbake til SEREVER01 og testet på nytt , og jeg fant alle domene. 
 Etter rettingen fungerte DNS oppslaget .
 derfor riktig DNS er viktig for kommunikasjon mellom klienten og domenekontrolleren. 
+
 <img width="618" height="282" alt="image" src="https://github.com/user-attachments/assets/9ccbaa75-5d71-4289-bdc8-5cf7401b2ffb" />
 
+
 Sjekkpunkt 6 – kontrollert restart og helsesjekk
+
 Steg 1 – dokumenter status før restart
 1 -DNS : Kontroll
 Jeg kjørte nslookup kubendata.local  kommand med powershell.
@@ -317,6 +331,7 @@ og jeg kan se alle domenebrukere .
 kontroller delte mappe
 Jeg brukte denne kommand  : Get-SmbShare
 jeg få File navn , path 
+
 <img width="500" height="161" alt="image" src="https://github.com/user-attachments/assets/2a328a78-5c24-4563-9a87-a0138784f74c" />
 
 4 - GPO- kontroll
@@ -372,9 +387,11 @@ men fikk ikke resultatet ,den ser False
 
 kontroller GPO-resultat 
 på CLIENT01 : gpupdate force 
+
 <img width="314" height="122" alt="image" src="https://github.com/user-attachments/assets/84a7ea29-50ef-41d7-9a24-f66533ff3a30" />
 
  gpresult /r
+ 
 <img width="237" height="284" alt="image" src="https://github.com/user-attachments/assets/5b7f0c08-88e0-409c-b7b8-bd785b33c201" />
 
 kontroller at riktig GPO vises under Applied Group Policy Objects
@@ -384,13 +401,21 @@ Alt er fungerer etter restart bare fileressursen viser feil . Betyr CLIENT01 ikk
 Jeg feilsøker med noen kommander 
 PÅ SERVER01 jeg kjørte kommand og sjekket connection mellom to jeg ping fra CLIENT01 til SERVER01 .
 det fungerer men fileressures er enå feil
+
 <img width="245" height="284" alt="image" src="https://github.com/user-attachments/assets/ed8de28e-6d6b-4b14-b3cc-2b7a337cfbe4" />
 
 Etterpå jeg brukte noen kommander til å sjekke riktig Maskinnvan ,mappe navn, nettverkstilgangen og prøvde igen men ser feil.
 
 <img width="340" height="278" alt="image" src="https://github.com/user-attachments/assets/e299f6c6-257f-47f7-984f-eb5c808567f0" />
 
+på CLIENT01 - i Windows jeg søkte  \\WIN-52F8SAT5AKP\Felles 
+det viser varsel
 
+<img width="376" height="274" alt="image" src="https://github.com/user-attachments/assets/33c6ebe4-2271-44ef-97ad-e4b25e4c3188" />
+
+Etterpå jeg kjørte igen og det spørte brukernavn og passord til å få tilgang , og jeg fikk tilgang på CLIENT01 .
+
+<img width="344" height="282" alt="image" src="https://github.com/user-attachments/assets/e4be0668-51ba-435d-9c29-83873ef598ae" />
 
 
 
