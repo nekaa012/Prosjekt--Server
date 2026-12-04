@@ -481,7 +481,7 @@ Konklusjon:
 I dette prosjektet planla og bygget jeg et lite domenemiljø med server01 og client01. Serveren fikk fast IP-adresse og leverte AD DS, DNS og en delt filressurs. Klienten brukte domenets DNS, ble meldt inn i domenet . Jeg organiserte brukere og datamaskiner i OU-er og samlet brukere i globale grupper. Filtilgang ble gitt gjennom AGDLP-kjeden, og jeg dokumenterte en positiv og en negativ tilgangstest. Jeg opprettet GPO og verifiserte resultatet fra klienten med kommando. Jeg undersøkte og gjennomførte sikkerhetskontroller av [kontroller]. Da jeg feilsøkte feilen, viste testen at årsaken var årsak. Etter løsning bekreftet ny test at problemet var løst. Etter kontrollert omstart fungerte kontrollerte tjenester og funksjoner. Prosjektet viser hvordan nettverk, DNS, identitet, gruppetilgang, policy og logging henger sammen i et domenemiljø
 
 
-
+ 
 
 
 
