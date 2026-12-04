@@ -1,5 +1,110 @@
 # Prosjekt--Server
 
+Sjekkpunkt 1 – servergrunnmur, nettverk og domene
+Steg 1 – navn og fast IPv4
+Etter serevreinstallasjon, sett opp  datamskinnavn , og konfigurer fast IPV-4 addresse og DNS  med kontroll panel.
+Ettrepå kontrollerte konfigurasjonen med kommand : 
+hostname  : viser datamaskinen navn
+ipconfig  \all  : kontroller ip- adresse, subnettmaske og DNS .
+Get- Date : kontroller at dato og klokkeslett er riktig.
+
+<img width="447" height="147" alt="image" src="https://github.com/user-attachments/assets/20b4263d-78ab-46fe-bb8a-2d307ba83ef8" />
+<img width="441" height="267" alt="image" src="https://github.com/user-attachments/assets/21845113-fdc1-4c97-b75a-07900a710a9c" />
+
+
+Steg 2 – installer AD DS og DNS
+Jeg installerte Active Directory og Domain services og DNS .
+jeg gikk denne stegen :
+Server manager - Add Roles and features - Role based or feature-based installasjon - Add features - install 
+
+promoter serveren til domenekontroller :
+I serever manager - klikket på flagget øverst.
+velgte  promote this server to a Domain controller .
+add a new forest og gi kubendata.local navn 
+velgte DNS server og  global catalog 
+opprett et DSRM-passord 
+ettrpå kontroller instillingene  og fardig installasjon.
+serveren starter automatisk på nytt
+
+STEG 3 - første helsesjekk etter omstart 
+kontrollerte at AD DS og DNS fungerer med denne kommanden :
+Get- Service DNS     
+status er Running 
+
+Get-Service NTDS 
+ser Running 
+
+Testet Domenet 
+nslookup kubendata.local 
+
+Testet serverenavnet  
+nslookup WIN-52F8SAT5AKP
+
+Testet SRV-poster 
+nslookup -type=SRV _1dap.-tcp.dc._msdcs.kubendata.local
+
+Etterpå kontrollerte domenekontrolleren
+dcdiag
+
+Alt er fungerer og jeg fikk resulatet .
+
+<img width="356" height="278" alt="image" src="https://github.com/user-attachments/assets/746e8b04-a079-4734-a64a-0e2e3bcc4d2b" />
+<img width="302" height="262" alt="image" src="https://github.com/user-attachments/assets/7d20e5ce-f1de-48c5-a82c-6e116f73e5cb" />
+
+STEG 4- undersøk domenet med Powershell 
+ jeg kjørte denne kommandoene til å hente informasjonom Active Directory
+ Get-ADDomain
+ jeg kan se informasjon om domenet.
+ 
+<img width="482" height="259" alt="image" src="https://github.com/user-attachments/assets/1c572e90-52ed-4c32-86f1-46c6e1390ae3" />
+
+ Get-ADForest
+ viser informasjon om Actice Directory Forest 
+ Etterpå brukte 
+ (Get-ADDomain).DNSRoot
+ (Get-ADDomain).DistinguishedName
+ Det viser domen og katalogstien til et objekt .
+ 
+ <img width="547" height="282" alt="image" src="https://github.com/user-attachments/assets/9d90ee07-f964-42f6-9d36-1083b434a9e2" />
+
+STEG 5 - Forbered CLIENT01 
+
+koblet klienten til riktig DNS-server 
+På CLIENT01  kjørte jeg 
+ipconfig /all  
+jeg fikk IPv-4 , DNS 
+
+nslookup kubendata.local
+
+<img width="353" height="275" alt="image" src="https://github.com/user-attachments/assets/c21c9c42-dba3-4461-b702-e6333f20eaa1" />
+
+nslookup WIN-52F8SAT5AKP
+<img width="230" height="117" alt="image" src="https://github.com/user-attachments/assets/dbbe355d-fe79-475e-ab09-fbe59e6ccd9f" />
+
+ testene fungerer og jeg fikk svar .
+ 
+STEG 6 - meld CLIENT01 inn i domenet
+koblet CLIENT01 til kubendata.local 
+på Client01 i setting - system -about - Advanced system settings - endre - Domain - gi navn  kubendata.local 
+ og stratet CLIENT01 på nytt og det fungerer.
+
+ <img width="280" height="266" alt="image" src="https://github.com/user-attachments/assets/ac2b20f0-818a-42d9-9c36-305d2ca31803" />
+
+Etterpå på SERVEREN jeg kjørte :
+Get-ADComputer neha    
+men det gikk feil 
+
+ <img width="586" height="113" alt="image" src="https://github.com/user-attachments/assets/d5a08aed-3142-4c64-90fa-2b963bf4ebec" />
+
+etterpå jeg kjørte 
+Get-ADComputer DESKTOP-2BIRNRS 
+ og denne fungerer fordi før jeg brukte bruker og etterpå jeg brukte Client matamaskinen navn .
+
+Get-ADComputer  DESKTOP-2BIRNRS -Properties DistinguishedName 
+
+CLIENT01 finnes i Active Directory
+
+<img width="389" height="281" alt="image" src="https://github.com/user-attachments/assets/76a1b158-54fe-4137-b1a7-3543f07f941a" />
 
 
 
