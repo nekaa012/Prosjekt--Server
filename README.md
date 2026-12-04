@@ -10,6 +10,7 @@ Get- Date : kontroller at dato og klokkeslett er riktig.
 
 <img width="447" height="147" alt="image" src="https://github.com/user-attachments/assets/20b4263d-78ab-46fe-bb8a-2d307ba83ef8" />
 
+
 <img width="441" height="267" alt="image" src="https://github.com/user-attachments/assets/21845113-fdc1-4c97-b75a-07900a710a9c" />
 
 
