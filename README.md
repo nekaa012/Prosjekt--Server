@@ -42,7 +42,7 @@ velgte  promote this server to a Domain controller .
 add a new forest og gi kubendata.local navn 
 velgte DNS server og  global catalog 
 opprett et DSRM-passord 
-ettrpå kontroller instillingene  og fardig installasjon.
+ettrpå kontroller instillingene  og ferdig installasjon.
 serveren starter automatisk på nytt
 
 STEG 3 - første helsesjekk etter omstart 
@@ -56,7 +56,8 @@ ser Running
 Testet Domenet 
 nslookup kubendata.local 
 
-Testet serverenavnet  
+Testet serverenavnet 
+jeg kjørte den  kommand:
 nslookup WIN-52F8SAT5AKP
 
 Testet SRV-poster 
@@ -94,6 +95,10 @@ STEG 4- undersøk domenet med Powershell
 STEG 5 - Forbered CLIENT01 
 Kontroller først at klienten bruker SERVER01. Test domenenavn og servernavn før domenemedlemskap. Etter innmelding starter jeg klienten på nytt og kontrollerer at datamaskinobjektet finnes i AD.
 
+jeg ping hverandre  men jeg fikk  feil ,serveren og Clienten ikke kommunisere sammeen .
+Etterpå jeg sjekket IPv-4 og DNS , og jeg har to lab switch me samme navn . 
+jeg byttet en Lab switch navn ,med Lab_Switch , og sett opp riktig IPv4 og DNS .
+etterpå det fungerer og kommunisere sammen .
 På CLIENT01  kjørte jeg 
 ipconfig /all  
 jeg fikk IPv-4 , DNS 
