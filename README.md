@@ -421,6 +421,16 @@ Etterpå jeg kjørte igen og det spørte brukernavn og passord til å få tilgan
 
 <img width="344" height="282" alt="image" src="https://github.com/user-attachments/assets/e4be0668-51ba-435d-9c29-83873ef598ae" />
 
+Sjekkpunkt 7 – Sluttkontroll
+
+Jeg har gjennomført en sluttkontroll av Active Directory-miljøet.
+SERVER01 har fast IP-adresse, og AD DS og DNS fungerer.
+CLIENT01 er koblet til domenet og finner domenet via DNS.
+Jeg har organisert OU-er, brukere og globale grupper.
+Filtilgang administreres gjennom GG/DL-grupper.
+Jeg har gjennomført både positiv og negativ tilgangstest for å kontrollere rettighetene.
+Jeg har også verifisert en GPO på CLIENT01, kontrollert sikkerhetslogger og gjennomført systematisk feilsøking av minst én feil.
+Til slutt startet jeg SERVER01 på nytt og kontrollerte at miljøet fortsatt fungerer.
 
 
 
