@@ -2,7 +2,7 @@
 
 Målet er å bygge et lite domenemiljø der SERVER01 leverer domenetjenester, DNS og en delt filressurs, mens CLIENT01 brukes til å bevise at tjenestene fungerer fra en klient.
 
-Komponent	        verdi	Formål
+Komponent	  -      verdi	Formål
 
 Server  :            	AD DS, DNS og labens filressurs
 
