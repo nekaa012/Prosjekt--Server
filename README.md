@@ -10,7 +10,6 @@ Get- Date : kontroller at dato og klokkeslett er riktig.
 
 <img width="447" height="147" alt="image" src="https://github.com/user-attachments/assets/20b4263d-78ab-46fe-bb8a-2d307ba83ef8" />
 
-
 <img width="441" height="267" alt="image" src="https://github.com/user-attachments/assets/21845113-fdc1-4c97-b75a-07900a710a9c" />
 
 
@@ -135,7 +134,9 @@ CLIENT 01
 jeg opprettet brukere i Administrasjon og Support 
 Bedrift - Brukere- Administrasjon-new - user - Name - Password 
 Bedrift - Brukere- Support -new - user - Name - Password 
+
 <img width="323" height="281" alt="image" src="https://github.com/user-attachments/assets/3105f7e2-9ae9-4858-a433-d4927124a08d" />
+
 
 <img width="343" height="280" alt="image" src="https://github.com/user-attachments/assets/3937d209-ea46-45c2-bd12-bcb11908f3fa" />
 
@@ -271,6 +272,7 @@ kubendata.local- users - Domain Admins -members
 jeg can se bruker har Administrator privilege 
 
 navn - Administrator       kubendata.local/users 
+
 <img width="324" height="281" alt="image" src="https://github.com/user-attachments/assets/b55397f7-6fc7-4638-a047-ba36a0c4d566" />
 
 unødvendige eller gamle testkontoer
