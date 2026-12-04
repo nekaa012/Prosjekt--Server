@@ -1,5 +1,23 @@
 # Prosjekt--Server
 
+Målet er å bygge et lite domenemiljø der SERVER01 leverer domenetjenester, DNS og en delt filressurs, mens CLIENT01 brukes til å bevise at tjenestene fungerer fra en klient.
+
+Komponent	        verdi	Formål
+
+Server  :            	AD DS, DNS og labens filressurs
+
+Klient :             	Domenemedlemskap og klienttester
+
+Domene	 :              Identitet og sentral administrasjon
+
+[Labnett / switch / virtuelt nettverk] :	Forbindelse mellom server og klient
+
+DNS på klienten	[Serverens IP-adresse]	:  Finne domenetjenester ved navn
+
+Filressurs	[ \\SERVER01\Felles]	:     Kontrollere gruppebasert tilgang
+
+
+
 Sjekkpunkt 1 – servergrunnmur, nettverk og domene
 Steg 1 – navn og fast IPv4
 Etter serevreinstallasjon, sett opp  datamskinnavn , og konfigurer fast IPV-4 addresse og DNS  med kontroll panel.
@@ -43,6 +61,8 @@ nslookup WIN-52F8SAT5AKP
 
 Testet SRV-poster 
 nslookup -type=SRV _1dap.-tcp.dc._msdcs.kubendata.local
+En SRV-post hjelper klienten å finne domenekontrolleren
+
 
 Etterpå kontrollerte domenekontrolleren
 dcdiag
@@ -52,6 +72,8 @@ Alt er fungerer og jeg fikk resulatet .
 <img width="356" height="278" alt="image" src="https://github.com/user-attachments/assets/746e8b04-a079-4734-a64a-0e2e3bcc4d2b" />
 
 <img width="302" height="262" alt="image" src="https://github.com/user-attachments/assets/7d20e5ce-f1de-48c5-a82c-6e116f73e5cb" />
+
+
 
 STEG 4- undersøk domenet med Powershell 
  jeg kjørte denne kommandoene til å hente informasjonom Active Directory
@@ -70,8 +92,8 @@ STEG 4- undersøk domenet med Powershell
  <img width="547" height="282" alt="image" src="https://github.com/user-attachments/assets/9d90ee07-f964-42f6-9d36-1083b434a9e2" />
 
 STEG 5 - Forbered CLIENT01 
+Kontroller først at klienten bruker SERVER01. Test domenenavn og servernavn før domenemedlemskap. Etter innmelding starter jeg klienten på nytt og kontrollerer at datamaskinobjektet finnes i AD.
 
-koblet klienten til riktig DNS-server 
 På CLIENT01  kjørte jeg 
 ipconfig /all  
 jeg fikk IPv-4 , DNS 
@@ -111,6 +133,9 @@ CLIENT01 finnes i Active Directory
 
 
  Sjekkpunkt 2     Bygg katalogen 
+
+ En OU organiserer objekter og kan avgrense administrasjon og Group Policy. En OU gir ikke i seg selv tilgang til en filressurs. En global sikkerhetsgruppe samler brukere etter rolle eller avdeling.
+ 
 Steg 1- OU- struktur 
 Opprettet en OU strktur -
 Bedrift - 
@@ -141,6 +166,7 @@ Bedrift - Brukere- Support -new - user - Name - Password
 <img width="343" height="280" alt="image" src="https://github.com/user-attachments/assets/3937d209-ea46-45c2-bd12-bcb11908f3fa" />
 
 Steg 3 – globale grupper
+
 Opprette grupper  GG-Administrasjon , GG-Support
 Bedrift - Gupper -new - Group 
 
@@ -201,13 +227,23 @@ med klarer ikke å logg in det står Brukernavnet eller passordet er feil .
 
 
 STEG -4 : Les rettighetskjeden 
-I Domenet Kubendata.local , Adam er medlem av GG-Administrasjon. Denne globale gruppen er medlem av DL-Felles -Administrasjon-RW . Den domenlokale gruppen har modify rettigheter til den delte mappen  Administrasjon på Server01. 
- Sofia er medlem av GG-Support, som er medlem av DL-Felles-Support-RW . Derfor har Sofia tilgang til Support-mappen ,men ikke får tilgang til Administrasjon-mappen.
+I Domenet Kubendata.local , Adam er medlem av GG-Administrasjon. 
+Denne globale gruppen er medlem av DL-Felles -Administrasjon-RW . 
+Den domenlokale gruppen har modify rettigheter til den delte mappen  Administrasjon på Server01. 
+ Sofia er medlem av GG-Support, som er medlem av DL-Felles-Support-RW .
+ Derfor har Sofia tilgang til Support-mappen ,men ikke får tilgang til Administrasjon-mappen.
 
  Dette viser hvordan AGDLP- prinsippet fungerer: Account - Global group - Domain Local Group - Permission.
+Globalgruppen beskriver hvem brukerne er; den domenelokale gruppen knyttes til ressursens tillatelser.
+Dermed kan tilganger administreres gjennom grupper i stedet for direkte på enkeltbrukere.
+
 
 Sjekkpunkt -4 : Group Policy og sentral administrasjon
+
+En Group Policy Object (GPO) er en samling innstillinger for brukere eller datamaskiner. Opprett en GPO med en eller to trygge innstillinger som er synlige eller på annen måte kontrollerbare på CLIENT01, for eksempel automatisk låsing etter inaktivitet. Koble GPO-en til riktig OU.
+
 Steg 1 – lag en tydelig GPO
+
 Jeg opprettet GPO-Support-innstillinger på SERVER01 og koblet den til Support OU i kubendata.local. 
 Group Policy and Management -kubendata.local-Brukere- Support-lagde en GPO-Support-Instilling.
 
@@ -221,6 +257,9 @@ Prevent changing color and appearance.
 <img width="413" height="268" alt="image" src="https://github.com/user-attachments/assets/413445bb-4c38-4729-bc1b-e469988547ce" />
 
 Steg 2 – verifiser fra klienten
+
+gpupdate ber klienten behandle policy på nytt. 
+gpresult viser hvilke policyer som faktisk gjelder.
 
 Deretter gikk jeg til CLIENT01 og kjørte 
 
@@ -433,7 +472,8 @@ Jeg har også verifisert en GPO på CLIENT01, kontrollert sikkerhetslogger og gj
 Til slutt startet jeg SERVER01 på nytt og kontrollerte at miljøet fortsatt fungerer.
 
 
-
+Konklusjon:
+I dette prosjektet planla og bygget jeg et lite domenemiljø med server01 og client01. Serveren fikk fast IP-adresse og leverte AD DS, DNS og en delt filressurs. Klienten brukte domenets DNS, ble meldt inn i domenet . Jeg organiserte brukere og datamaskiner i OU-er og samlet brukere i globale grupper. Filtilgang ble gitt gjennom AGDLP-kjeden, og jeg dokumenterte en positiv og en negativ tilgangstest. Jeg opprettet GPO og verifiserte resultatet fra klienten med kommando. Jeg undersøkte og gjennomførte sikkerhetskontroller av [kontroller]. Da jeg feilsøkte feilen, viste testen at årsaken var årsak. Etter løsning bekreftet ny test at problemet var løst. Etter kontrollert omstart fungerte kontrollerte tjenester og funksjoner. Prosjektet viser hvordan nettverk, DNS, identitet, gruppetilgang, policy og logging henger sammen i et domenemiljø
 
 
 
