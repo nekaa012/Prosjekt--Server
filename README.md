@@ -209,13 +209,17 @@ Jeg valgte en brukeinnstilling som kan kontrolleres på CLIENT01  . I GPO-Suppor
 og velgte den to -Prevent changing theme 
 Prevent changing color and appearance.
 
+<img width="413" height="268" alt="image" src="https://github.com/user-attachments/assets/413445bb-4c38-4729-bc1b-e469988547ce" />
 
 Steg 2 – verifiser fra klienten
 
-Loginn på CLIENT01 med en bruker som tilhører Support -gruppen.
+Deretter gikk jeg til CLIENT01 og kjørte 
+
 Jeg brukte gpupdate/force for å oppdatere gruppepolicy 
 gpresult/r for å kontrollere at GPO-en ble brukt.
-Jeg kontrollerte at GPO-Support-Instillinger van under Applied group Policy Objects.
+
+<img width="342" height="266" alt="image" src="https://github.com/user-attachments/assets/9fb78291-9328-4448-8625-eeeb1b5c840b" />
+
 
 Steg 3 – se på kontosikkerhet
 Jeg undersøkte passordpolicy og kontolåspolicy i Default Domain Policy på SERVER01. Jeg så på krav til passordlengde,passordkomleksitet og kontolåsing . Jeg kontrollerte også medlemskap i Domain Admin med powershell .Dette viser 
