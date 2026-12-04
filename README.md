@@ -176,11 +176,20 @@ Administrasjon mapper - Properties- sharing -Advanced sharing- share this folder
 
 Steg 3 – test både tillatelse og avslag
 
-Fra CLIENT01 tester jeg :
+Fra CLIENT01 tester jeg : en bruker som skal få tilgang
 
-en bruker som skal få tilgang
+logg in med Administrasjon- Brukere Mona khan med jeg ikke få tilgang  , det står feil bruker eller brukernavn .men henne er brukere i Administrasjon .
+Etterpå jeg kjørte mona.khan og brukte passord og fikk tilgang 
+jeg kjørte whoami og fikk jeg svar mona.khan
+
+Etterpå kjørte whoami /groups 
+og jeg fikk group informasjon
+
+<img width="596" height="347" alt="image" src="https://github.com/user-attachments/assets/05e4c067-4578-4d48-aaa7-0160d6d87fa9" />
+
 en bruker som ikke skal få tilgang
-
+Etter logg ut , jeg prøved å loggin med annen bruker -hvem som ikke har tilgang i OU- brukere 
+med klarer ikke å logg in det står Brukernavnet eller passordet er feil .
 
 
 STEG -4 : Les rettighetskjeden 
