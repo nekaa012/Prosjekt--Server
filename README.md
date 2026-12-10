@@ -90,6 +90,7 @@ Alt er fungerer og jeg fikk resulatet .
 
 <img width="356" height="278" alt="image" src="https://github.com/user-attachments/assets/746e8b04-a079-4734-a64a-0e2e3bcc4d2b" />
 
+
 <img width="302" height="262" alt="image" src="https://github.com/user-attachments/assets/7d20e5ce-f1de-48c5-a82c-6e116f73e5cb" />
 
 
